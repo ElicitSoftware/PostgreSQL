@@ -1,12 +1,12 @@
-CREATE SCHEMA survey AUTHORIZATION elicit_owner;
-GRANT USAGE on SCHEMA survey to survey_user;
-GRANT USAGE on SCHEMA survey to surveyadmin_user;
-GRANT USAGE on SCHEMA survey to surveyreport_user;
+CREATE SCHEMA survey AUTHORIZATION survey_db_owner;
+GRANT USAGE on SCHEMA survey to survey_db_user;
+GRANT USAGE on SCHEMA survey to survey_db_admin;
+GRANT USAGE on SCHEMA survey to survey_db_report;
 
-CREATE SCHEMA surveyreport AUTHORIZATION elicit_owner;
-GRANT USAGE on SCHEMA surveyreport to surveyreport_user;
-GRANT USAGE on SCHEMA surveyreport to surveyadmin_user;
-GRANT USAGE on SCHEMA surveyreport to survey_user;
+CREATE SCHEMA surveyreport AUTHORIZATION survey_db_owner;
+GRANT USAGE on SCHEMA surveyreport to survey_db_report;
+GRANT USAGE on SCHEMA surveyreport to survey_db_admin;
+GRANT USAGE on SCHEMA surveyreport to survey_db_user;
 
 GRANT USAGE, CREATE ON SCHEMA surveyreport TO dbowner;
 GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA surveyreport TO dbowner;
